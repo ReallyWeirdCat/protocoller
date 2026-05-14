@@ -1,0 +1,22 @@
+<!-- src/html/protocol-edit.html -->
+<div class="view-container" id="protocolEditView">
+  <div class="view-header">
+    <button id="backToProtocolsBtn" class="icon-button">←</button>
+    <h2>Edit Protocol</h2>
+    <button id="saveProtocolBtn" class="icon-button">💾</button>
+  </div>
+  <div class="edit-form">
+    <input type="text" id="protocolNameInput" placeholder="Protocol name" class="text-input full-width">
+    
+    <div class="section-title">Actions</div>
+    <ul id="editActionList" class="action-edit-list">
+      <!-- Populated dynamically -->
+    </ul>
+    <button id="addActionBtn" class="secondary-button full-width">+ Add Action</button>
+
+    <div class="section-title">General Comments</div>
+    <textarea id="protocolCommentsInput" class="text-input full-width" rows="3" placeholder="Optional general comments for execution..."></textarea>
+    
+    <button id="deleteProtocolBtn" class="danger-button full-width">🗑 Delete Protocol</button>
+  </div>
+</div>

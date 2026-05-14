@@ -1,0 +1,16 @@
+<!-- src/html/protocols-list.html -->
+<div class="view-container" id="protocolsListView">
+  <div class="view-header">
+    <h2>Protocols</h2>
+    <button id="newProtocolBtn" class="icon-button" aria-label="Create new protocol">➕</button>
+  </div>
+  <ul id="protocolList" class="protocol-list">
+    <!-- Dynamically populated -->
+  </ul>
+  <div id="emptyProtocols" class="empty-state hidden">No protocols yet. Tap + to create one.</div>
+  <div class="import-export-bar">
+    <button id="importProtocolsBtn" class="secondary-button">📥 Import</button>
+    <button id="exportProtocolsBtn" class="secondary-button">📤 Export</button>
+  </div>
+  <input type="file" id="importFileInput" accept=".json" style="display: none">
+</div>
