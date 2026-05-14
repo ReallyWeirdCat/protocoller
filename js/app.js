@@ -294,6 +294,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('finishExecutionBtn').addEventListener('click', finishExecution);
   }
 
+  // Helper to get display status text
+  function getDisplayStatus(action) {
+    if (action.status === 'pending' && action.timerRunning) {
+      return 'in progress';
+    }
+    return action.status;
+  }
+
   function renderExecutionActions() {
     const list = document.getElementById('actionExecutionList');
     list.innerHTML = '';
@@ -301,16 +309,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       const div = document.createElement('div');
       div.className = `action-execution-item ${action.status}`;
       div.dataset.actionId = action.id;
+      const displayStatus = getDisplayStatus(action);
       div.innerHTML = `
         <div class="action-execution-header">
           <span class="action-name">${escapeHtml(action.name)}</span>
-          <span class="action-status-badge">${action.status}</span>
+          <span class="action-status-badge">${displayStatus}</span>
         </div>
         <div class="action-timer">${formatTime(action.elapsed)}</div>
         ${action.checklist.length ? `<ul class="checklist-execution">${action.checklist.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>` : ''}
         <div class="photo-attach-area">
           ${action.photo ? `<img src="${action.photo}" class="photo-thumb">` : ''}
-          ${action.status === 'pending' ? '<button class="attach-photo-btn">📷 Attach Photo</button>' : ''}
+          ${action.status === 'pending' && action.photoField !== 'none' ? '<button class="attach-photo-btn">📷 Attach Photo</button>' : ''}
         </div>
       `;
 
@@ -403,6 +412,11 @@ document.addEventListener('DOMContentLoaded', async () => {
           updateGlobalTimerDisplay();
           const el = document.querySelector(`[data-action-id="${act.id}"] .action-timer`);
           if (el) el.textContent = formatTime(act.elapsed);
+          // Also update status badge in real time if needed (optional, re-render is heavy)
+          const badge = document.querySelector(`[data-action-id="${act.id}"] .action-status-badge`);
+          if (badge && badge.textContent !== 'in progress') {
+            badge.textContent = 'in progress';
+          }
         }
       }
     }, 1000);
